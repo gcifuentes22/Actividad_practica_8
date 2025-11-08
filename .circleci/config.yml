@@ -23,22 +23,14 @@ jobs:
           path: ~/project/
       - node/install:
           node-version: '20.9'
-      - run: node --version 
+      - run: node --version
       - run: npm i -g @railway/cli
       - run:
           name: Deploy to Railway App
           command: |
+            #!/bin/bash -eo pipefail
             cd bankchurn-api
-            railway up --service=pacific-clarity
-            railway up --detach
-
-
-tags_only: &tags_only
-  filters:
-    branches:
-      ignore: /.*/
-    tags:
-      only: /^.*/
+            railway up --service=bankchurn-api --detach
 
 workflows:
   version: 1
@@ -49,3 +41,5 @@ workflows:
             branches:
               only:
                 - main
+
+
